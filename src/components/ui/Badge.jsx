@@ -1,0 +1,8 @@
+export default function Badge({ children }) {
+  return (
+    <span className="badge">
+      <span className="badge-dot" />
+      {children}
+    </span>
+  );
+}

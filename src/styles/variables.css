@@ -1,0 +1,27 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --blue: #2563eb;
+  --teal: #0d9488;
+  --soft-surface: #f1f5f9;
+  --blue-contrast: #ffffff;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --ink: #e5e7eb;
+  --muted: #a8b2c3;
+  --line: #293449;
+  --blue: #60a5fa;
+  --teal: #2dd4bf;
+  --soft-surface: #1b2638;
+  --blue-contrast: #0b1120;
+}
