@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Button from "../ui/Button";
 import { NAV } from "../../data/nav";
 import { Menu, Moon, Sun, X } from "lucide-react";
+import { Switch as BaseSwitch } from "@base-ui/react/switch";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16,8 +17,8 @@ export default function Navbar() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
+  const setThemeFromSwitch = (checked) => {
+    setTheme(checked ? "dark" : "light");
   };
 
   return (
@@ -47,24 +48,31 @@ export default function Navbar() {
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
-          <button
-            type="button"
-            className="inline-flex h-8 w-[66px] cursor-pointer items-center justify-between gap-1 rounded-full border border-line bg-surface px-[7px] py-1 text-muted shadow-[inset_0_0_0_1px_rgba(255,255,255,.04)] transition-[border-color,background-color,box-shadow] duration-200 hover:border-blue hover:shadow-[0_4px_14px_rgba(37,99,235,.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-[3px]"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            aria-pressed={theme === "dark"}
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          >
-            <span className="inline-grid h-[14px] w-[14px] place-items-center text-xs leading-none" aria-hidden="true">
-              <Sun size={12} strokeWidth={2} />
-            </span>
-            <span className={`relative h-4 w-[26px] shrink-0 rounded-full transition-colors duration-200 ${theme === "dark" ? "bg-slate-800" : "bg-blue-100"}`} aria-hidden="true">
-              <span className={`absolute left-[3px] top-[3px] h-[10px] w-[10px] rounded-full transition-[transform,background-color] duration-200 ${theme === "dark" ? "translate-x-[10px] bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,.45)]" : "bg-blue shadow-[0_1px_4px_rgba(37,99,235,.35)]"}`} />
-            </span>
-            <span className="inline-grid h-[14px] w-[14px] place-items-center text-xs leading-none" aria-hidden="true">
-              <Moon size={12} strokeWidth={2} />
-            </span>
-          </button>
+          <div className="flex items-center gap-1 text-muted">
+            <Sun
+              size={12}
+              strokeWidth={2}
+              className={theme === "light" ? "text-blue" : "opacity-50"}
+              aria-hidden="true"
+            />
+            <BaseSwitch.Root
+              checked={theme === "dark"}
+              onCheckedChange={setThemeFromSwitch}
+              nativeButton
+              render={<button type="button" />}
+              className={`peer inline-flex h-[1.15rem] w-8 shrink-0 cursor-pointer items-center rounded-full border border-transparent shadow-sm outline-none transition-all focus-visible:border-blue focus-visible:ring-[3px] focus-visible:ring-blue disabled:cursor-not-allowed disabled:opacity-50 data-[checked]:bg-blue ${theme === "dark" ? "data-[unchecked]:bg-slate-700" : "data-[unchecked]:bg-slate-200"}`}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            >
+              <BaseSwitch.Thumb className="pointer-events-none block h-4 w-4 rounded-full bg-white ring-0 transition-transform data-[checked]:translate-x-[calc(100%_-_2px)] data-[unchecked]:translate-x-0" />
+            </BaseSwitch.Root>
+            <Moon
+              size={12}
+              strokeWidth={2}
+              className={theme === "dark" ? "text-blue" : "opacity-50"}
+              aria-hidden="true"
+            />
+          </div>
           <Button href="#contact" size="sm">
             Hire me
           </Button>
