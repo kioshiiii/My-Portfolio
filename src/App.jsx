@@ -10,7 +10,7 @@ import ChatButton from "./components/ChatButton";
 
 export default function App() {
   return (
-    <div className="page">
+    <div className="min-h-screen bg-bg text-ink [background-image:radial-gradient(var(--line)_1px,transparent_1px)] [background-size:24px_24px]">
       <Navbar />
       <main>
         <Hero />

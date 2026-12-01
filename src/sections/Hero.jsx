@@ -7,14 +7,14 @@ import cvFile from "../assets/CV.pdf";
 
 export default function Hero() {
   return (
-    <section id="top" className="hero">
-      <div className="wrap hero-grid">
+    <section id="top" className="py-28 max-[900px]:py-16 max-[600px]:py-12">
+      <div className="mx-auto grid w-full max-w-[1104px] grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center gap-[72px] px-6 max-[900px]:grid-cols-1 max-[900px]:gap-12 max-[600px]:gap-8">
         <div>
           <Badge>Available for work</Badge>
-          <h1 className="name">{PROFILE.name}</h1>
-          <h2 className="role">{PROFILE.role}</h2>
-          <p className="bio">{PROFILE.bio}</p>
-          <div className="cta">
+          <h1 className="my-4 mt-5 font-display text-[clamp(40px,6vw,64px)] font-bold leading-[1.05] tracking-[-.03em]">{PROFILE.name}</h1>
+          <h2 className="mb-6 font-display text-[30px] font-medium text-teal">{PROFILE.role}</h2>
+          <p className="mb-8 max-w-[565px] text-[17px] leading-[1.65] text-muted">{PROFILE.bio}</p>
+          <div className="flex flex-wrap gap-3">
             <Button href="#work">View my work →</Button>
             <Button href="#contact" variant="outline">
               Get in touch
@@ -27,13 +27,14 @@ export default function Hero() {
               Download CV
             </Button>
           </div>
-          <ul className="socials">
+          <ul className="mt-10 flex list-none gap-6 font-mono text-xs tracking-[.1em] text-muted max-[600px]:mt-7 max-[600px]:flex-wrap max-[600px]:gap-x-[18px] max-[600px]:gap-y-3">
             {SOCIALS.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="hover:text-blue"
                 >
                   ↗ {s.label}
                 </a>

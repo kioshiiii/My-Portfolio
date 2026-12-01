@@ -24,13 +24,13 @@ const SOCIAL_ICONS = {
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="wrap footer-inner">
-        <a href="#top" className="footer-brand" aria-label="Back to the top">
+    <footer className="border-t border-white/[.08] bg-slate-900 py-3 text-slate-400">
+      <div className="mx-auto grid w-full max-w-[1104px] grid-cols-[minmax(0,1fr)_auto_42px] items-center gap-x-6 gap-y-4 px-6 max-[600px]:grid-cols-[minmax(0,1fr)_42px] max-[600px]:gap-3 max-[600px]:py-2">
+        <a href="#top" className="font-mono text-[15px] font-semibold text-slate-50 max-[600px]:col-start-1 max-[600px]:row-start-1" aria-label="Back to the top">
           © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
         </a>
 
-        <div className="footer-socials" aria-label="Social links">
+        <div className="flex flex-wrap items-center justify-end gap-2 max-[600px]:col-start-1 max-[600px]:row-start-2 max-[600px]:justify-start max-[600px]:gap-x-4" aria-label="Social links">
           {SOCIALS.map((social) => {
             const icon = SOCIAL_ICONS[social.label];
             return (
@@ -41,6 +41,7 @@ export default function Footer() {
                 rel="noreferrer"
                 aria-label={social.label}
                 title={social.label}
+                className="inline-grid h-9 w-9 place-items-center rounded-full border border-white/[.12] text-slate-300 transition-[color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-blue hover:text-blue-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 focus-visible:outline-offset-[3px] [&_svg]:h-[17px] [&_svg]:w-[17px]"
               >
                 {icon}
               </a>
@@ -48,7 +49,7 @@ export default function Footer() {
           })}
         </div>
 
-        <a className="footer-top" href="#top" aria-label="Back to top" title="Back to top">
+        <a className="grid h-[42px] w-[42px] place-items-center rounded-full border border-white/[.14] text-slate-300 transition-[border-color,color,transform] duration-150 hover:-translate-y-0.5 hover:border-teal hover:text-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 focus-visible:outline-offset-[3px] max-[600px]:col-start-2 max-[600px]:row-start-1 max-[600px]:justify-self-end" href="#top" aria-label="Back to top" title="Back to top">
           <ArrowUp size={16} strokeWidth={2} aria-hidden="true" />
         </a>
       </div>

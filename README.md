@@ -7,6 +7,12 @@ npm run dev
 
 Edit your content in `src/data/` (profile, stats, socials, projects).
 
+## Styling
+
+The interface uses Tailwind CSS utility classes in the React components. Shared colors
+and fonts are configured in `tailwind.config.js`; the light and dark theme values are
+defined in `src/styles/variables.css`.
+
 ## Groq chat assistant
 
 Create a `.env.local` file in the project root and add your Groq API key:
