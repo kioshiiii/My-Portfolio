@@ -4,7 +4,7 @@ import ProjectCard from "../components/ProjectCard";
 import { PROJECTS, CERTIFICATES, ACHIEVEMENTS, TECH_STACK, TABS } from "../data/work";
 
 const CARD_TABS = {
-  projects: { items: PROJECTS, placeholder: "Screenshot" },
+  projects: { items: PROJECTS, placeholder: "Project Preview" },
   certificates: { items: CERTIFICATES, placeholder: "Certificate" },
   achievements: { items: ACHIEVEMENTS, placeholder: "Photo" },
 };
