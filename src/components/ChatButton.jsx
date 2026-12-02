@@ -157,6 +157,7 @@ export default function ChatButton() {
               type="text"
               value={message}
               onChange={(event) => setMessage(event.target.value)}
+              maxLength={1000}
               placeholder="Type a message..."
               aria-label="Message"
               disabled={loading}

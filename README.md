@@ -27,3 +27,6 @@ different chat-completions model; the default is `openai/gpt-oss-120b`.
 
 For deployment, configure `GROQ_API_KEY` (and optionally `GROQ_MODEL`) in your hosting
 provider's server-side environment variables.
+
+The chat endpoint accepts at most 12 conversation messages, limits each message to 1,000
+characters, and rejects instruction-override or secret-disclosure attempts with a portfolio-focused response.
