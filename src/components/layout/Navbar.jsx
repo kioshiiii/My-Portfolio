@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
-import Button from "../ui/Button";
 import { NAV } from "../../data/nav";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
+import GooeyNav from "./GooeyNav";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(() => {
+    const index = NAV.findIndex((item) => item.href === window.location.hash);
+    return index >= 0 ? index : 0;
+  });
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
@@ -17,30 +21,61 @@ export default function Navbar() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    const updateActiveIndex = () => {
+      const index = NAV.findIndex((item) => item.href === window.location.hash);
+      if (index >= 0) setActiveIndex(index);
+    };
+
+    window.addEventListener("hashchange", updateActiveIndex);
+    return () => window.removeEventListener("hashchange", updateActiveIndex);
+  }, []);
+
   const setThemeFromSwitch = (checked) => {
     setTheme(checked ? "dark" : "light");
   };
 
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-surface backdrop-blur">
-      <div className="mx-auto flex h-[57px] w-full max-w-[1104px] items-center justify-between px-6">
-        <a href="#top" className="font-mono text-[15px] font-medium">
-          <span className="text-blue"></span>
+    <header className="sticky top-0 z-10 px-4 pt-3 max-[900px]:px-3">
+      <div className="relative mx-auto grid h-[58px] w-full max-w-[1104px] grid-cols-[1fr_auto_1fr] items-center gap-3 max-[900px]:grid-cols-[auto_1fr_auto] max-[900px]:gap-2">
+        <a
+          href="#top"
+          className="mr-auto inline-flex h-10 items-center rounded-full border border-line bg-surface/90 px-4 font-mono text-[13px] font-semibold tracking-[.08em] shadow-[0_8px_24px_rgba(15,23,42,.10)] backdrop-blur-xl"
+        >
+          <span className="text-blue">K</span><span className="text-ink">IOSHI</span>
         </a>
+        <GooeyNav
+          items={NAV.map((item) => ({
+            label: item.label,
+            href: item.href,
+          }))}
+          activeIndex={activeIndex}
+          onChange={(index) => setActiveIndex(index)}
+          theme={theme}
+          size="sm"
+          frame={true}
+          particleCount={12}
+          spread={44}
+          animationTime={550}
+          timeVariance={220}
+          gooeyness={0.58}
+          wobble={0.45}
+          className="max-[900px]:hidden"
+        />
         <nav
           id="primary-navigation"
-          className={`flex gap-8 font-mono text-[12.5px] tracking-[.12em] text-muted max-[900px]:absolute max-[900px]:left-0 max-[900px]:right-0 max-[900px]:top-full max-[900px]:flex-col max-[900px]:gap-0 max-[900px]:border-b max-[900px]:border-line max-[900px]:bg-surface max-[900px]:px-6 max-[900px]:pb-4 max-[900px]:pt-2 max-[900px]:shadow-[0_12px_24px_rgba(15,23,42,.12)] ${menuOpen ? "max-[900px]:flex" : "max-[900px]:hidden"}`}
+          className={`hidden font-mono text-[12.5px] tracking-[.12em] text-muted max-[900px]:absolute max-[900px]:left-[-12px] max-[900px]:right-[-12px] max-[900px]:top-[calc(100%+8px)] max-[900px]:flex-col max-[900px]:gap-0 max-[900px]:rounded-[20px] max-[900px]:border max-[900px]:border-line max-[900px]:bg-surface/95 max-[900px]:px-5 max-[900px]:pb-3 max-[900px]:pt-2 max-[900px]:shadow-[0_16px_40px_rgba(15,23,42,.18)] max-[900px]:backdrop-blur-xl ${menuOpen ? "max-[900px]:flex" : "max-[900px]:hidden"}`}
         >
           {NAV.map((item) => (
             <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="hover:text-ink max-[900px]:py-3">
-              <span className="text-blue">{item.n}</span> {item.label}
+              {item.label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-[10px]">
+        <div className="flex items-center justify-end gap-2">
           <button
             type="button"
-            className="hidden h-9 w-9 cursor-pointer place-items-center rounded-lg border border-line bg-surface text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-[3px] max-[900px]:inline-grid"
+            className="hidden h-10 w-10 cursor-pointer place-items-center rounded-full border border-line bg-surface/90 text-ink shadow-[0_8px_24px_rgba(15,23,42,.10)] backdrop-blur-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-[3px] max-[900px]:inline-grid"
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
@@ -48,7 +83,7 @@ export default function Navbar() {
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
-          <div className="flex items-center gap-1 text-muted">
+          <div className="flex h-10 items-center gap-1 rounded-full border border-line bg-surface/90 px-3 text-muted shadow-[0_8px_24px_rgba(15,23,42,.10)] backdrop-blur-xl">
             <Sun
               size={12}
               strokeWidth={2}
@@ -73,9 +108,6 @@ export default function Navbar() {
               aria-hidden="true"
             />
           </div>
-          <Button href="#contact" size="sm">
-            Hire me
-          </Button>
         </div>
       </div>
     </header>
