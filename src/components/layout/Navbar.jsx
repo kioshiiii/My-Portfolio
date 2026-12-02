@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { NAV } from "../../data/nav";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import GooeyNav from "./GooeyNav";
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(() => {
     const index = NAV.findIndex((item) => item.href === window.location.hash);
     return index >= 0 ? index : 0;
@@ -62,27 +61,7 @@ export default function Navbar() {
           wobble={0.45}
           className="max-[900px]:hidden"
         />
-        <nav
-          id="primary-navigation"
-          className={`hidden font-mono text-[12.5px] tracking-[.12em] text-muted max-[900px]:absolute max-[900px]:left-[-12px] max-[900px]:right-[-12px] max-[900px]:top-[calc(100%+8px)] max-[900px]:flex-col max-[900px]:gap-0 max-[900px]:rounded-[20px] max-[900px]:border max-[900px]:border-line max-[900px]:bg-surface/95 max-[900px]:px-5 max-[900px]:pb-3 max-[900px]:pt-2 max-[900px]:shadow-[0_16px_40px_rgba(15,23,42,.18)] max-[900px]:backdrop-blur-xl ${menuOpen ? "max-[900px]:flex" : "max-[900px]:hidden"}`}
-        >
-          {NAV.map((item) => (
-            <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="hover:text-ink max-[900px]:py-3">
-              {item.label}
-            </a>
-          ))}
-        </nav>
         <div className="flex items-center justify-end gap-2">
-          <button
-            type="button"
-            className="hidden h-10 w-10 cursor-pointer place-items-center rounded-full border border-line bg-surface/90 text-ink shadow-[0_8px_24px_rgba(15,23,42,.10)] backdrop-blur-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-[3px] max-[900px]:inline-grid"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="primary-navigation"
-          >
-            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-          </button>
           <div className="flex h-10 items-center gap-1 rounded-full border border-line bg-surface/90 px-3 text-muted shadow-[0_8px_24px_rgba(15,23,42,.10)] backdrop-blur-xl">
             <Sun
               size={12}

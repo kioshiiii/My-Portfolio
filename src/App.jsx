@@ -1,4 +1,5 @@
 import Navbar from "./components/layout/Navbar";
+import MobilePillNav from "./components/layout/MobilePillNav";
 import Footer from "./components/layout/Footer";
 import Hero from "./sections/Hero";
 import Stats from "./sections/Stats";
@@ -21,6 +22,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <MobilePillNav />
       <ChatButton />
     </div>
   );
