@@ -73,7 +73,7 @@ export default function ProjectCard({ index, item, placeholder = "Project Previe
               View {placeholder === "Project Preview" ? "project" : "details"}
             </span>
             {placeholder === "Project Preview" ? (
-              <span className="mt-1 inline-flex h-4 items-center gap-1.5 text-xs leading-none text-muted">
+              <span className="mt-1 flex h-4 items-baseline gap-1.5 text-xs leading-none text-muted">
                 <span>Status:</span>
                 <span
                   className="block h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none"
