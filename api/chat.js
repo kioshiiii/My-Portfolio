@@ -7,18 +7,14 @@ const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 const MAX_MESSAGES = 12;          // keep only the last 12 messages
 const MAX_MESSAGE_LENGTH = 1000;  // characters per message
 const MAX_REQUEST_LENGTH = 6000;  // total characters sent to Groq (history)
-const MAX_OUTPUT_TOKENS = 800;    // reasoning tokens count too, so don't go too low
+const MAX_OUTPUT_TOKENS = 800;    // hard cap including reasoning tokens
 const REASONING_EFFORT = "low";   // cheaper/faster for a simple portfolio bot
 
-const CANNED_REPLY =
-  "I can only help with Jhuren Herrera's portfolio. Please ask about his skills, projects, education, experience, or contact details.";
-
-// Rate limiter: only active when Upstash env vars are set (works on Vercel serverless)
 const ratelimit =
   process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
     ? new Ratelimit({
         redis: Redis.fromEnv(),
-        limiter: Ratelimit.slidingWindow(10, "1 m"),
+        limiter: Ratelimit.slidingWindow(5, "1 m"),
         prefix: "portfolio-chat",
       })
     : null;
@@ -92,25 +88,18 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "Server is not configured" });
   }
 
-  // 1. Rate limit per IP (fails open if Upstash is down so the chat keeps working)
-  if (ratelimit) {
-    try {
-      const { success } = await ratelimit.limit(getClientIp(req));
-      if (!success) {
-        return res.status(429).json({ error: "Too many requests. Please wait a minute." });
-      }
-    } catch (err) {
-      console.error("Rate limiter error:", err);
-    }
+  if (!ratelimit) {
+    console.error("Upstash rate limiting is not configured.");
+    return res.status(503).json({ error: "Chat protection is not configured" });
   }
 
-  // 2. Basic input validation
+  // Validate requests before charging the rate limit or calling the model.
   const { messages } = req.body || {};
   if (!Array.isArray(messages) || messages.length === 0) {
     return res.status(400).json({ error: "messages required" });
   }
 
-  // 3. Trim history instead of rejecting long chats
+  // Trim history instead of rejecting long chats.
   const conversation = [];
   for (const message of messages.slice(-MAX_MESSAGES)) {
     if (
@@ -139,20 +128,33 @@ export default async function handler(req, res) {
   if (conversation.length === 0) {
     return res.status(400).json({ error: "no user message" });
   }
+  if (conversation[conversation.length - 1].role !== "user") {
+    return res.status(400).json({ error: "latest message must be from the user" });
+  }
 
-  // 4. Cap total history size
+  // Cap total history size.
   const totalLength = conversation.reduce((sum, m) => sum + m.content.length, 0);
   if (totalLength > MAX_REQUEST_LENGTH) {
     return res.status(400).json({ error: "Request too long" });
   }
 
-  // 5. Injection filter on the LATEST user message only (so old messages can't lock the chat)
+  // Reject likely prompt attacks without spending model tokens.
   const last = conversation[conversation.length - 1];
-  if (last.role === "user" && INSTRUCTION_OVERRIDE_PATTERN.test(last.content)) {
-    return res.status(200).json({ reply: CANNED_REPLY });
+  if (INSTRUCTION_OVERRIDE_PATTERN.test(last.content)) {
+    return res.status(400).json({ error: "Request rejected by chat guardrails" });
   }
 
-  // 6. Call Groq with output caps
+  try {
+    const { success } = await ratelimit.limit(getClientIp(req));
+    if (!success) {
+      return res.status(429).json({ error: "Too many requests. Please wait a minute." });
+    }
+  } catch (error) {
+    console.error("Rate limiter error:", error);
+    return res.status(503).json({ error: "Chat protection is temporarily unavailable" });
+  }
+
+  // Call Groq only after requests pass validation and rate limiting.
   try {
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",

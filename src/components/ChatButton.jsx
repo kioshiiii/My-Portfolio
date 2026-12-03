@@ -7,9 +7,8 @@ export default function ChatButton() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [suggestionsVisible, setSuggestionsVisible] = useState(true);
-  const [messages, setMessages] = useState([
-    { id: 1, text: "Hi! How can I help you?", sender: "bot", time: "Now" },
-  ]);
+  const [chatError, setChatError] = useState("");
+  const [messages, setMessages] = useState([]);
   const suggestions = [
     "What projects have you built?",
     "What technologies do you use?",
@@ -21,7 +20,7 @@ export default function ChatButton() {
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loading, open]);
+  }, [messages, loading, open, chatError]);
 
   useEffect(() => {
     if (!open) return;
@@ -38,9 +37,16 @@ export default function ChatButton() {
     const trimmedText = text.trim();
     if (!trimmedText || loading) return;
 
-    const next = [...messages, { id: Date.now(), text: trimmedText, sender: "user", time: "Now" }];
+    const userMessageId = Date.now();
+    const next = [...messages, { id: userMessageId, text: trimmedText, sender: "user", time: "Now" }];
+    const markRequestFailed = () => {
+      setMessages((current) =>
+        current.map((item) => item.id === userMessageId ? { ...item, failed: true } : item)
+      );
+    };
     setMessages(next);
     setMessage("");
+    setChatError("");
     setSuggestionsVisible(false);
     setLoading(true);
 
@@ -52,27 +58,23 @@ export default function ChatButton() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,
-        // Don't send earlier error messages back to the API.
-        body: JSON.stringify({ messages: next.filter((m) => !m.error && !m.offline) }),
+        body: JSON.stringify({ messages: next.filter((item) => !item.failed) }),
       });
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(typeof data.error === "string" ? data.error : `Request failed (${res.status})`);
+        markRequestFailed();
+        setChatError(typeof data.error === "string" ? data.error : `Request failed (${res.status})`);
+        return;
       }
-      if (!data.reply) throw new Error("Empty reply");
-      setMessages((c) => [...c, { id: Date.now() + 1, text: data.reply, sender: "bot", time: "Now" }]);
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : "";
-      const statusMatch = /\((\d+)\)/.exec(errorMessage);
-      const apiMessage = errorMessage.startsWith("Groq ")
-        ? errorMessage
-        : statusMatch
-        ? `The chatbot API returned an error (${statusMatch[1]}). Please try again or check the server configuration.`
-        : "The chatbot could not reach the AI API. Please try again or check the server configuration.";
-      setMessages((c) => [
-        ...c,
-        { id: Date.now() + 1, text: apiMessage, sender: "bot", error: true, time: "Now" },
-      ]);
+      if (typeof data.reply !== "string" || !data.reply.trim()) {
+        markRequestFailed();
+        setChatError("The chatbot API returned an empty reply.");
+        return;
+      }
+      setMessages((c) => [...c, { id: Date.now() + 1, text: data.reply.trim(), sender: "bot", time: "Now" }]);
+    } catch {
+      markRequestFailed();
+      setChatError("The chatbot could not reach the AI API. Please try again or check the server configuration.");
     } finally {
       window.clearTimeout(timeoutId);
       setLoading(false);
@@ -112,7 +114,7 @@ export default function ChatButton() {
             {messages.map((item) => (
               <div
                 key={item.id}
-                className={`flex max-w-[88%] items-end gap-[7px] ${item.sender === "user" ? "self-end" : "self-start"} ${item.id === 1 ? "mt-auto" : ""}`}
+                className={`flex max-w-[88%] items-end gap-[7px] ${item.sender === "user" ? "self-end" : "self-start"}`}
               >
                 {item.sender === "bot" && (
                   <img className="mb-px h-7 w-7 shrink-0 rounded-full border border-line object-cover" src={PROFILE.photo} alt="" />
@@ -123,6 +125,11 @@ export default function ChatButton() {
                 </div>
               </div>
             ))}
+            {chatError && (
+              <p className="self-center rounded-lg border border-line bg-surface px-3 py-2 text-center text-xs text-muted" role="alert">
+                {chatError}
+              </p>
+            )}
             {loading && (
               <div className="flex max-w-[88%] items-end gap-[7px] self-start">
                 <img className="mb-px h-7 w-7 shrink-0 rounded-full border border-line object-cover" src={PROFILE.photo} alt="" />

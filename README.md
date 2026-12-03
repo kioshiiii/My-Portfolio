@@ -25,8 +25,13 @@ The local Vite API reads this key on the server; it is not exposed to the browse
 `npm run dev` after adding or changing the key. Optionally set `GROQ_MODEL` to choose a
 different chat-completions model; the default is `openai/gpt-oss-120b`.
 
-For deployment, configure `GROQ_API_KEY` (and optionally `GROQ_MODEL`) in your hosting
-provider's server-side environment variables.
+For Vercel, configure `GROQ_API_KEY`, `UPSTASH_REDIS_REST_URL`, and
+`UPSTASH_REDIS_REST_TOKEN` in the project's server-side environment variables, then
+redeploy. The Upstash Redis credentials are required: requests are rejected if rate
+limiting is unavailable, rather than sent to Groq without protection. Optionally set
+`GROQ_MODEL` to select another model.
 
-The chat endpoint accepts at most 12 conversation messages, limits each message to 1,000
-characters, and rejects instruction-override or secret-disclosure attempts with a portfolio-focused response.
+The Vercel chat endpoint allows at most 5 requests per IP per minute, keeps at most 12
+conversation messages, limits each message to 1,000 characters and the total history to
+6,000 characters, and caps model output at 800 tokens. Invalid or non-user-ending requests
+and likely instruction-override attempts are rejected before calling Groq.
