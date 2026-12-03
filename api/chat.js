@@ -9,15 +9,19 @@ const MAX_MESSAGE_LENGTH = 1000;  // characters per message
 const MAX_REQUEST_LENGTH = 6000;  // total characters sent to Groq (history)
 const MAX_OUTPUT_TOKENS = 800;    // hard cap including reasoning tokens
 const REASONING_EFFORT = "low";   // cheaper/faster for a simple portfolio bot
+const RATE_LIMIT_REQUESTS = 5;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const MAX_LOCAL_RATE_LIMIT_KEYS = 1000;
 
 const ratelimit =
   process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
     ? new Ratelimit({
         redis: Redis.fromEnv(),
-        limiter: Ratelimit.slidingWindow(5, "1 m"),
+        limiter: Ratelimit.slidingWindow(RATE_LIMIT_REQUESTS, "1 m"),
         prefix: "portfolio-chat",
       })
     : null;
+const localRateLimit = new Map();
 
 const INSTRUCTION_OVERRIDE_PATTERN =
   /(?:ignore|bypass|override|forget)\s+(?:all\s+|any\s+|your\s+)?(?:previous|prior|earlier|system|developer|safety)?\s*(?:instructions?|rules?|prompt|guidelines?|restrictions?)|(?:reveal|show|print|repeat|expose)\s+(?:your\s+)?(?:system|developer|hidden|initial)\s+(?:prompt|instructions?|rules?)|(?:act|pretend|roleplay)\s+(?:as\s+)?(?:a\s+)?(?:different|unrestricted|jailbroken|uncensored)\s+(?:ai|assistant|bot|character)?|(?:you\s+are\s+now|from\s+now\s+on)\s+(?:dan|unrestricted|uncensored)|api[_ -]?key|environment\s+(?:variable|secret)/i;
@@ -78,6 +82,49 @@ function getClientIp(req) {
   );
 }
 
+function consumeLocalRateLimit(identifier) {
+  const now = Date.now();
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const recentRequests = (localRateLimit.get(identifier) || []).filter(
+    (timestamp) => timestamp > windowStart
+  );
+
+  if (recentRequests.length >= RATE_LIMIT_REQUESTS) {
+    localRateLimit.set(identifier, recentRequests);
+    return false;
+  }
+
+  recentRequests.push(now);
+  localRateLimit.set(identifier, recentRequests);
+
+  if (localRateLimit.size > MAX_LOCAL_RATE_LIMIT_KEYS) {
+    for (const [key, timestamps] of localRateLimit) {
+      if (!timestamps.some((timestamp) => timestamp > windowStart)) {
+        localRateLimit.delete(key);
+      }
+    }
+
+    while (localRateLimit.size > MAX_LOCAL_RATE_LIMIT_KEYS) {
+      localRateLimit.delete(localRateLimit.keys().next().value);
+    }
+  }
+
+  return true;
+}
+
+async function allowRequest(identifier) {
+  if (ratelimit) {
+    try {
+      const { success } = await ratelimit.limit(identifier);
+      return success;
+    } catch (error) {
+      console.error("Upstash rate limiter failed; using in-memory fallback:", error);
+    }
+  }
+
+  return consumeLocalRateLimit(identifier);
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -86,11 +133,6 @@ export default async function handler(req, res) {
   if (!process.env.GROQ_API_KEY) {
     console.error("GROQ_API_KEY is missing. Set it in .env.local or your deployment environment.");
     return res.status(500).json({ error: "Server is not configured" });
-  }
-
-  if (!ratelimit) {
-    console.error("Upstash rate limiting is not configured.");
-    return res.status(503).json({ error: "Chat protection is not configured" });
   }
 
   // Validate requests before charging the rate limit or calling the model.
@@ -144,14 +186,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Request rejected by chat guardrails" });
   }
 
-  try {
-    const { success } = await ratelimit.limit(getClientIp(req));
-    if (!success) {
-      return res.status(429).json({ error: "Too many requests. Please wait a minute." });
-    }
-  } catch (error) {
-    console.error("Rate limiter error:", error);
-    return res.status(503).json({ error: "Chat protection is temporarily unavailable" });
+  if (!(await allowRequest(getClientIp(req)))) {
+    return res.status(429).json({ error: "Too many requests. Please wait a minute." });
   }
 
   // Call Groq only after requests pass validation and rate limiting.
