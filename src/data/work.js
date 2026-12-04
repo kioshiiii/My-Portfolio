@@ -14,9 +14,35 @@ export const ACHIEVEMENTS = [
 ];
 
 export const TECH_STACK = [
-  { group: "Frontend", items: ["React", "JavaScript", "Tailwind CSS", "HTML", "CSS"] },
-  { group: "Backend", items: ["Node.js", "PHP", "MongoDB", "C++"] },
-  { group: "Tools & Platforms", items: ["Git", "VS Code", "Figma", "XAMPP", "Arduino IDE"] },
+  {
+    group: "Frontend",
+    items: [
+      { name: "React", icon: "react" },
+      { name: "JavaScript", icon: "js" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "HTML", icon: "html5" },
+      { name: "CSS", icon: "css3" },
+    ],
+  },
+  {
+    group: "Backend",
+    items: [
+      { name: "Node.js", icon: "nodejs" },
+      { name: "PHP", icon: "php" },
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "C++", icon: "c++" },
+    ],
+  },
+  {
+    group: "Tools & Platforms",
+    items: [
+      { name: "Git", icon: "git" },
+      { name: "VS Code", icon: "vscode" },
+      { name: "Figma", icon: "figma" },
+      { name: "XAMPP", fallbackIcon: "server" },
+      { name: "Arduino IDE", fallbackIcon: "cpu" },
+    ],
+  },
 ];
 
 export const TABS = [

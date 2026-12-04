@@ -12,6 +12,8 @@ Edit your content in `src/data/` (profile, stats, socials, projects).
 The interface uses Tailwind CSS utility classes in the React components. Shared colors
 and fonts are configured in `tailwind.config.js`; the light and dark theme values are
 defined in `src/styles/variables.css`. The theme toggle uses the Base UI Switch.
+The technology logos in the Tech Stack tab are selected SVGs from
+[Tech Stack Icons](https://www.tech-stack-icons.com/), used under its MIT license.
 
 ## Groq chat assistant
 
