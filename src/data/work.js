@@ -2,8 +2,8 @@ import floodwatchImage from "../assets/images/floodwatch.png";
 import jarvisImage from "../assets/images/jarvis.jpg";
 
 export const PROJECTS = [
-  { title: "Floodwatch", description: "A web application for monitoring and predicting flood risks.", tags: ["React", "Arduino IDE", "MongoDB"], link: "https://floodwatch-sanroque.vercel.app", image: floodwatchImage },
-  { title: "Jarvis", description: "A J.A.R.V.I.S.-inspired AI mobile assistant that helps manage daily tasks, reminders, and everyday activities with ease.", tags: ["ReactNative", "Expo", "Supabase"], link: "https://github.com/kioshiiii/jarvis-beta", image: jarvisImage }
+  { title: "Floodwatch", description: "A web application for monitoring and predicting flood risks.", tags: ["React", "Arduino IDE", "MongoDB"], link: "https://floodwatch-sanroque.vercel.app", image: floodwatchImage, status: "live" },
+  { title: "Jarvis", description: "A J.A.R.V.I.S.-inspired AI mobile assistant that helps manage daily tasks, reminders, and everyday activities with ease.", tags: ["ReactNative", "Expo", "Supabase"], link: "https://github.com/kioshiiii/jarvis-beta", image: jarvisImage, status: "beta" }
 
 ];
 

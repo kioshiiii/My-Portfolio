@@ -2,8 +2,16 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import FlipCard from "./FlipCard";
 
+const PROJECT_STATUSES = {
+  live: { label: "Live", dot: "bg-emerald-500", pulse: true },
+  beta: { label: "Beta", dot: "bg-amber-500", pulse: true },
+  development: { label: "In development", dot: "bg-blue", pulse: true },
+  archived: { label: "Archived", dot: "bg-slate-400", pulse: false },
+};
+
 export default function ProjectCard({ index, item, placeholder = "Project Preview" }) {
   const [failed, setFailed] = useState(false);
+  const status = PROJECT_STATUSES[item.status] ?? PROJECT_STATUSES.live;
 
   return (
     <article className="flex h-full flex-col items-center overflow-visible rounded-[20px] border border-line bg-surface p-3">
@@ -73,12 +81,13 @@ export default function ProjectCard({ index, item, placeholder = "Project Previe
               View {placeholder === "Project Preview" ? "project" : "details"}
             </span>
             {placeholder === "Project Preview" ? (
-              <span className="mt-1 flex h-4 items-baseline gap-1.5 text-xs leading-none text-muted">
+              <span className="mt-1 flex h-4 items-center gap-1.5 text-xs leading-none text-muted">
                 <span>Status:</span>
                 <span
-                  className="block h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none"
+                  className={`block h-2 w-2 shrink-0 rounded-full ${status.dot} ${status.pulse ? "animate-pulse motion-reduce:animate-none" : ""}`}
                   aria-hidden="true"
                 />
+                <span>{status.label}</span>
               </span>
             ) : (
               <span className="mt-0.5 text-xs text-muted">Open for more information</span>
