@@ -1,8 +1,10 @@
 import floodwatchImage from "../assets/images/floodwatch.png";
-
+import jarvisImage from "../assets/images/jarvis.jpg";
 
 export const PROJECTS = [
-  { title: "Floodwatch", description: "A web application for monitoring and predicting flood risks.", tags: ["React", "Arduino IDE", "MongoDB"], link: "https://floodwatch-sanroque.vercel.app", image: floodwatchImage }
+  { title: "Floodwatch", description: "A web application for monitoring and predicting flood risks.", tags: ["React", "Arduino IDE", "MongoDB"], link: "https://floodwatch-sanroque.vercel.app", image: floodwatchImage },
+  { title: "Jarvis", description: "A J.A.R.V.I.S.-inspired AI mobile assistant that helps manage daily tasks, reminders, and everyday activities with ease.", tags: ["ReactNative", "Expo", "Supabase"], link: "https://github.com/kioshiiii/jarvis-beta", image: jarvisImage }
+
 ];
 
 export const CERTIFICATES = [
@@ -18,6 +20,7 @@ export const TECH_STACK = [
     group: "Frontend",
     items: [
       { name: "React", icon: "react" },
+      { name: "ReactNative", icon: "reactnative" },      
       { name: "JavaScript", icon: "js" },
       { name: "Tailwind CSS", icon: "tailwindcss" },
       { name: "HTML", icon: "html5" },
@@ -31,6 +34,7 @@ export const TECH_STACK = [
       { name: "PHP", icon: "php" },
       { name: "MongoDB", icon: "mongodb" },
       { name: "C++", icon: "c++" },
+      { name: "Supabase", icon: "supabase" },
     ],
   },
   {

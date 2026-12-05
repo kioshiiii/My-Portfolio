@@ -13,6 +13,7 @@ import cppIcon from "../assets/tech-icons/cplusplus.svg";
 import gitIcon from "../assets/tech-icons/git.svg";
 import vscodeIcon from "../assets/tech-icons/vscode.svg";
 import figmaIcon from "../assets/tech-icons/figma.svg";
+import supabaseIcon from "../assets/tech-icons/supabase.svg";
 import SectionHeading from "../components/SectionHeading";
 import ProjectCard from "../components/ProjectCard";
 import { PROJECTS, CERTIFICATES, ACHIEVEMENTS, TECH_STACK, TABS } from "../data/work";
@@ -30,6 +31,8 @@ const STACK_ICONS = {
   git: gitIcon,
   vscode: vscodeIcon,
   figma: figmaIcon,
+  reactnative: reactIcon,
+  supabase: supabaseIcon,
 };
 
 const CARD_TABS = {
