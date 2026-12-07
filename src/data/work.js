@@ -1,9 +1,10 @@
 import floodwatchImage from "../assets/images/floodwatch.png";
 import jarvisImage from "../assets/images/jarvis.jpg";
-
+import macosPhotoboothImage from "../assets/images/macosphotobooth.jpg";
 export const PROJECTS = [
   { title: "Floodwatch", description: "A web application for monitoring and predicting flood risks.", tags: ["React", "Arduino IDE", "MongoDB"], link: "https://floodwatch-sanroque.vercel.app", image: floodwatchImage, status: "live" },
-  { title: "Jarvis", description: "A J.A.R.V.I.S.-inspired AI mobile assistant that helps manage daily tasks, reminders, and everyday activities with ease.", tags: ["ReactNative", "Expo", "Supabase"], link: "https://github.com/kioshiiii/jarvis-beta", image: jarvisImage, status: "beta" }
+  { title: "Jarvis", description: "A J.A.R.V.I.S.-inspired AI mobile assistant that helps manage daily tasks, reminders, and everyday activities with ease.", tags: ["ReactNative", "Expo", "Supabase"], link: "https://github.com/kioshiiii/jarvis-beta", image: jarvisImage, status: "beta" },
+  { title: "MacOS-Photobooth", description: "macOS desktop recreation in React with a working Photo Booth camera, draggable and resizable windows, and a magnifying dock.", tags: ["React", "Tailwind CSS"], link: "https://github.com/kioshiiii/macos-photobooth-web", image: macosPhotoboothImage, status: "ongoing" }
 
 ];
 
