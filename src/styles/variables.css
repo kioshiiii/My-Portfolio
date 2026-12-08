@@ -9,9 +9,9 @@
   --soft-surface: #f1f5f9;
   --blue-contrast: #ffffff;
 
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+--font-display: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+--font-body: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+--font-mono: ui-monospace, SFMono-Regular, Menlo, "JetBrains Mono", monospace;
 }
 
 :root[data-theme="dark"] {
