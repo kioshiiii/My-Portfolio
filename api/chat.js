@@ -56,10 +56,6 @@ PROJECT:
 - Link: https://github.com/kioshiiii/jarvis-beta
 
 
-STATS:
-- 2+ years coding
-- 2 projects
-
 WORK:
 - No confirmed professional work experience is listed; existing work data is placeholder text.
 
