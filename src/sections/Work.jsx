@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Cpu, Server } from "lucide-react";
 import reactIcon from "../assets/tech-icons/react.svg";
@@ -38,7 +38,52 @@ const STACK_ICONS = {
 export default function Work() {
   const [tab, setTab] = useState("projects");
   const reduceMotion = useReducedMotion();
+  const carouselDrag = useRef(null);
+  const suppressClickUntil = useRef(0);
   const isProjects = tab === "projects";
+
+  const startCarouselDrag = (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+
+    carouselDrag.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScrollLeft: event.currentTarget.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const moveCarouselDrag = (event) => {
+    const drag = carouselDrag.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const distance = event.clientX - drag.startX;
+    if (!drag.moved && Math.abs(distance) < 6) return;
+
+    if (!drag.moved) {
+      drag.moved = true;
+      event.currentTarget.dataset.dragging = "true";
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+
+    event.currentTarget.scrollLeft = drag.startScrollLeft - distance;
+    event.preventDefault();
+  };
+
+  const finishCarouselDrag = (event) => {
+    const drag = carouselDrag.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    if (drag.moved) suppressClickUntil.current = performance.now() + 400;
+    carouselDrag.current = null;
+    delete event.currentTarget.dataset.dragging;
+  };
+
+  const preventDraggedClick = (event) => {
+    if (event.detail === 0 || performance.now() > suppressClickUntil.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
 
   return (
     <section id="work" className="border-t border-line pb-24 pt-[88px] max-[600px]:pb-[72px] max-[600px]:pt-14">
@@ -77,6 +122,11 @@ export default function Work() {
             role="tabpanel"
             aria-label="Projects"
             tabIndex={0}
+            onPointerDown={startCarouselDrag}
+            onPointerMove={moveCarouselDrag}
+            onPointerUp={finishCarouselDrag}
+            onPointerCancel={finishCarouselDrag}
+            onClickCapture={preventDraggedClick}
           >
             {PROJECTS.map((item, i) => (
               <div

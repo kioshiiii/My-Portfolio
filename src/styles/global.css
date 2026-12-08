@@ -53,5 +53,20 @@
 }
 
 .project-carousel {
+  cursor: grab;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.project-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.project-carousel[data-dragging="true"] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.project-carousel .flip-card {
   touch-action: pan-x;
 }

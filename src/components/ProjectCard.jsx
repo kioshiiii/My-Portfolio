@@ -42,7 +42,7 @@ export default function ProjectCard({ index, item, placeholder = "Project Previe
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-transparent px-5 pb-5 pt-16 text-white">
               <h3 className="font-display text-2xl font-semibold">{item.title}</h3>
               <p className="mt-2 font-mono text-[11px] uppercase tracking-[.14em] text-slate-200">
-                Click or drag to explore
+                Click to explore
               </p>
             </div>
           </div>
@@ -64,7 +64,7 @@ export default function ProjectCard({ index, item, placeholder = "Project Previe
               </ul>
             )}
             <p className="mt-auto pt-6 font-mono text-[11px] uppercase tracking-[.12em] text-muted">
-              Click or drag to return
+              Click to return
             </p>
           </div>
         }
