@@ -35,7 +35,7 @@ export default function Experience() {
   return (
     <section id="experience" className="border-t border-line bg-surface px-0 pb-24 pt-20 max-[600px]:pb-[72px] max-[600px]:pt-14">
       <div className="mx-auto w-full max-w-[1104px] px-6">
-        <SectionHeading index="02" label="EXPERIENCE" title="Where I’ve been." rule="ink" />
+        <SectionHeading index="03" label="EXPERIENCE" title="Where I’ve been." rule="ink" />
         <div className="mt-12 grid grid-cols-2 gap-12 max-[900px]:grid-cols-1 max-[900px]:gap-9">
           <Column label="WORK" items={WORK} />
           <Column label="EDUCATION" items={EDUCATION} />

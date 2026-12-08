@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Cpu, Server } from "lucide-react";
 import reactIcon from "../assets/tech-icons/react.svg";
@@ -38,58 +38,13 @@ const STACK_ICONS = {
 export default function Work() {
   const [tab, setTab] = useState("projects");
   const reduceMotion = useReducedMotion();
-  const carouselDrag = useRef(null);
-  const suppressClickUntil = useRef(0);
   const isProjects = tab === "projects";
-
-  const startCarouselDrag = (event) => {
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-
-    carouselDrag.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startScrollLeft: event.currentTarget.scrollLeft,
-      moved: false,
-    };
-  };
-
-  const moveCarouselDrag = (event) => {
-    const drag = carouselDrag.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-
-    const distance = event.clientX - drag.startX;
-    if (!drag.moved && Math.abs(distance) < 6) return;
-
-    if (!drag.moved) {
-      drag.moved = true;
-      event.currentTarget.dataset.dragging = "true";
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
-
-    event.currentTarget.scrollLeft = drag.startScrollLeft - distance;
-    event.preventDefault();
-  };
-
-  const finishCarouselDrag = (event) => {
-    const drag = carouselDrag.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-
-    if (drag.moved) suppressClickUntil.current = performance.now() + 400;
-    carouselDrag.current = null;
-    delete event.currentTarget.dataset.dragging;
-  };
-
-  const preventDraggedClick = (event) => {
-    if (event.detail === 0 || performance.now() > suppressClickUntil.current) return;
-    event.preventDefault();
-    event.stopPropagation();
-  };
 
   return (
     <section id="work" className="border-t border-line pb-24 pt-[88px] max-[600px]:pb-[72px] max-[600px]:pt-14">
       <div className="mx-auto w-full max-w-[1104px] px-6">
         <SectionHeading
-          index="03"
+          index="02"
           label={isProjects ? "SELECTED WORK" : "TECH STACK"}
           title={isProjects ? "Things I’ve built." : "Tools I work with."}
         />
@@ -117,21 +72,11 @@ export default function Work() {
         </div>
 
         {isProjects ? (
-          <div
-            className="project-carousel flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain pb-6"
-            role="tabpanel"
-            aria-label="Projects"
-            tabIndex={0}
-            onPointerDown={startCarouselDrag}
-            onPointerMove={moveCarouselDrag}
-            onPointerUp={finishCarouselDrag}
-            onPointerCancel={finishCarouselDrag}
-            onClickCapture={preventDraggedClick}
-          >
+          <div className="grid grid-cols-3 gap-6 max-[1000px]:grid-cols-2 max-[680px]:grid-cols-1" role="tabpanel" aria-label="Projects">
             {PROJECTS.map((item, i) => (
               <div
                 key={item.title}
-                className="w-[min(360px,calc(100vw-3rem))] shrink-0 snap-start"
+                className="min-w-0"
               >
                 <ProjectCard index={i} item={item} />
               </div>

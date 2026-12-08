@@ -27,7 +27,7 @@ export default function CodeCard() {
         <span className="h-3 w-3 rounded-full bg-slate-200" />
         <span className="ml-4 font-mono text-xs text-muted">about.ts</span>
       </div>
-      <pre className="overflow-x-auto px-6 pb-8 pt-7 font-mono text-[13.5px] leading-7">
+      <pre className="whitespace-pre-wrap break-words px-6 max-[600px]:px-4 max-[600px]:text-xs pb-8 pt-7 font-mono text-[13.5px] leading-7">
         <code>
           <span className="text-blue">const</span> developer = {"{"}
           {"\n  "}name: <Str>{PROFILE.name}</Str>,

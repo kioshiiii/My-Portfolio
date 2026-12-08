@@ -24,7 +24,7 @@ const SOCIAL_ICONS = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[.08] bg-slate-900 py-3 text-slate-400">
+    <footer className="max-[900px]:pb-24 border-t border-white/[.08] bg-slate-900 py-3 text-slate-400">
       <div className="mx-auto grid w-full max-w-[1104px] grid-cols-[minmax(0,1fr)_auto_42px] items-center gap-x-6 gap-y-4 px-6 max-[600px]:grid-cols-[minmax(0,1fr)_42px] max-[600px]:gap-3 max-[600px]:py-2">
         <a href="#top" className="font-mono text-[15px] font-semibold text-slate-50 max-[600px]:col-start-1 max-[600px]:row-start-1" aria-label="Back to the top">
           © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.

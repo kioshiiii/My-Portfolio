@@ -39,9 +39,9 @@ export default function ProjectCard({ index, item, placeholder = "Project Previe
             <span className="absolute left-4 top-4 rounded-full bg-slate-950/75 px-3 py-1 font-mono text-xs text-white">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-transparent px-5 pb-5 pt-16 text-white">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/85 to-transparent px-5 pb-5 pt-16 text-white">
               <h3 className="font-display text-2xl font-semibold">{item.title}</h3>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[.14em] text-slate-200">
+              <p className="mt-2 font-mono text-xs uppercase tracking-[.14em] text-slate-200">
                 Click to explore
               </p>
             </div>
@@ -57,13 +57,13 @@ export default function ProjectCard({ index, item, placeholder = "Project Previe
             {item.tags?.length > 0 && (
               <ul className="mt-5 flex list-none flex-wrap gap-2">
                 {item.tags.map((tag) => (
-                  <li key={tag} className="rounded bg-soft px-2 py-1 font-mono text-[11px] text-ink">
+                  <li key={tag} className="rounded bg-soft px-2 py-1 font-mono text-xs text-ink">
                     {tag}
                   </li>
                 ))}
               </ul>
             )}
-            <p className="mt-auto pt-6 font-mono text-[11px] uppercase tracking-[.12em] text-muted">
+            <p className="mt-auto pt-6 font-mono text-xs uppercase tracking-[.12em] text-muted">
               Click to return
             </p>
           </div>

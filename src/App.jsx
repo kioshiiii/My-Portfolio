@@ -2,7 +2,6 @@ import Navbar from "./components/layout/Navbar";
 import MobilePillNav from "./components/layout/MobilePillNav";
 import Footer from "./components/layout/Footer";
 import Hero from "./sections/Hero";
-import Stats from "./sections/Stats";
 import About from "./sections/About";
 import Experience from "./sections/Experience";
 import Work from "./sections/Work";
@@ -15,10 +14,9 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <Stats />
         <About />
-        <Experience />
         <Work />
+        <Experience />
         <Contact />
       </main>
       <Footer />
