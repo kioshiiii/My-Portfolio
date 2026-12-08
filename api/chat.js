@@ -43,13 +43,18 @@ PROFILE:
 - Availability: Freelance, internship, and full-time opportunities
 
 EDUCATION:
-- Computer Arts and Technological College — BSIT, 2026–Present
+- Computer Arts and Technological College — BSIT, 2023–Present
 - Tanchuling College Inc. — Senior High School TVL track, 2022–2023
 
 PROJECT:
-- Floodwatch — web application for monitoring and predicting flood risks
+- Floodwatch — A capstone project integrating web development and IoT technology using ReactJS, MongoDB, and ESP32 for water-level monitoring and flood-risk alerts.
 - Technologies: React, Arduino IDE, MongoDB
 - Link: https://floodwatch-sanroque.vercel.app
+
+- JARVIS - A J.A.R.V.I.S.-inspired AI mobile assistant that helps manage daily tasks, reminders, and everyday activities with ease.
+- Technologies: React, Expo, Supabase
+- Link: https://github.com/kioshiiii/jarvis-beta
+
 
 STATS:
 - 2+ years coding
