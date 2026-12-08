@@ -58,7 +58,7 @@ PROJECT:
 
 STATS:
 - 2+ years coding
-- 3 project
+- 2 projects
 
 WORK:
 - No confirmed professional work experience is listed; existing work data is placeholder text.
