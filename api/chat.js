@@ -33,7 +33,7 @@ not listed and suggest emailing herrerajhuren@gmail.com.
 
 PROFILE:
 - Name: Jhuren Herrera
-- Role: Future Web Developer
+- Role: Aspiring Web Developer
 - Location: Legazpi City, Albay, Philippines
 - Status: 4th-year BSIT student
 - Bio: Aspiring developer passionate about coding, technology, and building modern, responsive,
