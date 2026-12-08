@@ -24,7 +24,7 @@ export default function About() {
 
           <div className="max-w-[600px] text-[17px] leading-[1.7] text-muted [&_p]:mb-4 [&_strong]:font-semibold [&_strong]:text-ink">
             <p>
-              I am Jhuren Herrera, a <strong>{PROFILE.role}</strong> and {about.intro}
+              I am Jhuren Herrera, an <strong>{PROFILE.role.toLowerCase()}</strong> and {about.intro}
             </p>
             <p>{about.extra}</p>
           </div>

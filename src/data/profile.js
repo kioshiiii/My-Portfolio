@@ -3,9 +3,9 @@ import hoverPhoto from "../assets/images/miles.png";
 
 export const PROFILE = {
   name: "Jhuren Herrera",
-  role: "Future Web Developer",
+  role: "Aspiring Web Developer",
   based: ":Legazpi City Albay, Philippines",
-  bio: "Aspiring developer passionate about coding, technology, and exploring new ideas. Always eager to learn, build creative projects, and improve my skills through hands-on experience.",
+  bio: "I’m an aspiring web developer and fourth-year BSIT student who enjoys turning ideas into responsive, user-friendly experiences. I build with React, Tailwind CSS, Node.js, and MongoDB, and continue to grow through hands-on projects and a curiosity for how things work.",
   stack: ["Frontend", "Backend", "Database", "UI/UX"],
   openTo: ["freelance", "internship", "full-time"],
   email: "herrerajhuren@gmail.com",
@@ -22,9 +22,9 @@ export const PROFILE = {
   about: {
     title: "Designing ideas, building possibilities.",
     intro:
-    " a 4th-year BSIT student passionate about web development, design, and creativity. I enjoy building modern, responsive, and user-friendly websites using React, Tailwind CSS, Node.js, MongoDB, PHP, and C++ to turn ideas into meaningful digital experiences.",
+      "a fourth-year BSIT student interested in web development, thoughtful design, and solving practical problems. I enjoy building responsive websites and learning new tools through hands-on projects.",
     extra:
-      "I focus on creating intuitive, visually appealing, and user-centered experiences. My goal is to make every interaction feel seamless, engaging, and effortless",
+      "I’m continuing to develop my skills in React, Tailwind CSS, Node.js, MongoDB, PHP, and C++. My goal is to create useful, easy-to-use experiences while growing as a developer.",
     skills: ["React", "JavaScript", "Node.js", "Php", "Figma", "HTMl", "CSS", "Xampp", "Tailwind", "Arduino IDE"],
   },
 };

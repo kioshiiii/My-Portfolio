@@ -15,5 +15,43 @@
     html {
       scroll-behavior: auto;
     }
+
+    .tech-marquee-track {
+      animation: none !important;
+    }
   }
+}
+
+@keyframes tech-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tech-marquee {
+  overflow: hidden;
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tech-scroll 32s linear infinite;
+}
+
+.tech-marquee-list {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0 12px 12px 0;
+}
+
+.tech-marquee:hover .tech-marquee-track,
+.tech-marquee:focus-within .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+.project-carousel {
+  touch-action: pan-x;
 }
