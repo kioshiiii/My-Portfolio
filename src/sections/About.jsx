@@ -9,7 +9,6 @@ export default function About() {
       <div className="mx-auto grid w-full max-w-[1104px] grid-cols-[320px_minmax(0,1fr)] items-start gap-28 px-6 max-[900px]:grid-cols-1 max-[900px]:gap-12">
         <PhotoCard
           src={PROFILE.photo}
-          hoverSrc={PROFILE.hoverPhoto}
           caption={PROFILE.photoCaption}
         />
 

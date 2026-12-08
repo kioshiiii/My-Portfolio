@@ -1,5 +1,4 @@
-import profilePhoto from "../assets/images/jhuren.jpg";
-import hoverPhoto from "../assets/images/miles.png";
+import profilePhoto from "../assets/images/jhuren.png";
 
 export const PROFILE = {
   name: "Jhuren Herrera",
@@ -12,7 +11,6 @@ export const PROFILE = {
 
 
   photo: profilePhoto,
-  hoverPhoto: hoverPhoto,
 
   contact: {
     title: "Let’s build something great together.",
